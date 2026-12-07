@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DJI | 상품 소개</title>
+
+  <style>
+    :root {
+      --ink:#ffffff;
+      --muted:#b0b0b0;
+      --accent:#bdbdbd;
+      --soft:#1c1c1c;
+      --line:#383838;
+      --white:#ffffff;
+    }
+
+    * { box-sizing:border-box; }
+
+    html {
+      scroll-behavior:smooth;
+      scroll-padding-top:92px;
+    }
+
+    body {
+      margin:0;
+      color:var(--ink);
+      font-family:'Malgun Gothic','Apple SD Gothic Neo',sans-serif;
+      background:#0a0a0a;
+      line-height:1.75;
+    }
+
+    a { color:inherit; text-decoration:none; }
+
+    img {
+      display:block;
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+
+    .wrap {
+      width:min(1100px, calc(100% - 40px));
+      margin:auto;
+    }
+
+    header {
+      padding:32px 0 24px;
+      text-align:center;
+      background:#1c1c1c;
+    }
+
+    .eyebrow {
+      font-size:12px;
+      letter-spacing:.23em;
+      color:#bdbdbd;
+      font-weight:bold;
+    }
+
+    h1 {
+      margin:7px 0 5px;
+      font-size:clamp(30px,5vw,46px);
+      letter-spacing:-.05em;
+    }
+
+    header p {
+      margin:0;
+      color:#b0b0b0;
+      font-size:15px;
+    }
+
+    nav {
+      position:sticky;
+      top:0;
+      z-index:20;
+      background:rgba(15,15,15,.97);
+      border-bottom:1px solid #383838;
+      box-shadow:0 3px 15px #00000050;
+    }
+
+    nav .wrap {
+      display:flex;
+      justify-content:center;
+      gap:clamp(5px,3vw,36px);
+    }
+
+    nav a {
+      padding:17px 10px;
+      font-size:14px;
+      font-weight:700;
+      border-bottom:3px solid transparent;
+      white-space:nowrap;
+    }
+
+    nav a:hover,nav a:focus-visible {
+      color:#ffffff;
+      border-color:#bdbdbd;
+      outline:none;
+    }
+
+    .hero {
+      background:linear-gradient(110deg,#111111,#292929);
+      padding:65px 0;
+    }
+
+    .hero-grid {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      align-items:center;
+      gap:55px;
+    }
+
+    .hero h2 {
+      font-size:clamp(32px,4.5vw,54px);
+      letter-spacing:-.06em;
+      line-height:1.3;
+      margin:12px 0 22px;
+    }
+
+    .hero p {
+      color:#b0b0b0;
+      max-width:450px;
+    }
+
+    .pill {
+      display:inline-block;
+      background:#383838;
+      color:#ffffff;
+      border-radius:30px;
+      padding:6px 15px;
+      font-size:13px;
+      font-weight:bold;
+    }
+
+    .hero-picture {
+      height:420px;
+      border-radius:24px;
+      overflow:hidden;
+      box-shadow:0 18px 38px #00000070;
+    }
+
+    .btn {
+      display:inline-block;
+      margin-top:18px;
+      background:#ffffff;
+      color:#111111;
+      padding:13px 25px;
+      border-radius:9px;
+      font-weight:bold;
+    }
+
+    .btn:hover { background:#bdbdbd; }
+
+    section.content {
+      padding:82px 0;
+      background:#0a0a0a;
+    }
+
+    section.alt { background:#1c1c1c; }
+
+    .section-head {
+      text-align:center;
+      margin-bottom:35px;
+    }
+
+    .section-head h2 {
+      margin:7px 0;
+      font-size:clamp(25px,4vw,34px);
+      letter-spacing:-.04em;
+    }
+
+    .section-head p {
+      margin:0;
+      color:#b0b0b0;
+    }
+
+    .features {
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:20px;
+    }
+
+    .feature {
+      background:#242424;
+      border:1px solid #383838;
+      border-radius:16px;
+      padding:29px 23px;
+    }
+
+    .feature .symbol { font-size:29px; }
+
+    .feature h3 {
+      margin:10px 0 7px;
+      font-size:19px;
+    }
+
+    .feature p {
+      color:#b0b0b0;
+      margin:0;
+      font-size:14px;
+    }
+
+    .gallery {
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:18px;
+    }
+
+    .gallery figure {
+      margin:0;
+      border-radius:17px;
+      overflow:hidden;
+      background:#242424;
+      border:1px solid #383838;
+    }
+
+    .gallery img { height:260px; }
+
+    figcaption {
+      padding:13px 16px;
+      color:#b0b0b0;
+      font-size:14px;
+    }
+
+    .video-box {
+      max-width:850px;
+      margin:auto;
+      border-radius:20px;
+      overflow:hidden;
+      background:#1c1c1c;
+      box-shadow:0 12px 32px #00000070;
+    }
+
+    video {
+      display:block;
+      width:100%;
+      aspect-ratio:16/9;
+      background:#1c1c1c;
+    }
+
+    .video-note {
+      text-align:center;
+      color:#b0b0b0;
+      font-size:14px;
+      margin-top:16px;
+    }
+
+    .details {
+      max-width:850px;
+      margin:auto;
+      border:1px solid #383838;
+      border-radius:16px;
+      overflow:hidden;
+    }
+
+    .details table {
+      width:100%;
+      border-collapse:collapse;
+    }
+
+    .details th,.details td {
+      padding:19px 22px;
+      border-bottom:1px solid #383838;
+      text-align:left;
+      font-size:15px;
+    }
+
+    .details tr:last-child th,.details tr:last-child td {
+      border-bottom:0;
+    }
+
+    .details th {
+      background:#303030;
+      width:30%;
+      color:#ffffff;
+    }
+
+    .details td {
+      background:#1c1c1c;
+      color:#c0c0c0;
+    }
+
+    .closing {
+      text-align:center;
+      padding:30px 0 0;
+    }
+
+    footer {
+      padding:34px 20px;
+      text-align:center;
+      background:#050505;
+      color:#bdbdbd;
+      font-size:13px;
+    }
+
+    /* ==================================
+       등장 애니메이션 CSS
+    ================================== */
+
+    .reveal {
+      opacity:0;
+      transform:translateY(45px);
+
+      transition:
+        opacity 1.2s ease,
+        transform 1.2s cubic-bezier(0.22,1,0.36,1);
+    }
+
+    .reveal.show {
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    .reveal-image {
+      opacity:0;
+      transform:translateY(55px) scale(0.97);
+
+      transition:
+        opacity 1.5s ease,
+        transform 1.5s cubic-bezier(0.22,1,0.36,1);
+    }
+
+    .reveal-image.show {
+      opacity:1;
+      transform:translateY(0) scale(1);
+    }
+
+    /* 순차적으로 등장하는 시간차 */
+
+    .delay-1 { transition-delay:0.2s; }
+    .delay-2 { transition-delay:0.4s; }
+    .delay-3 { transition-delay:0.6s; }
+
+    /* 모바일 반응형 */
+
+    @media (max-width:700px) {
+
+      .wrap {
+        width:min(100% - 28px,1100px);
+      }
+
+      nav .wrap {
+        gap:0;
+        justify-content:space-between;
+      }
+
+      nav a {
+        font-size:12px;
+        padding:14px 4px;
+      }
+
+      .hero { padding:40px 0; }
+
+      .hero-grid {
+        grid-template-columns:1fr;
+        gap:28px;
+      }
+
+      .hero-picture { height:320px; }
+
+      section.content { padding:58px 0; }
+
+      .features,.gallery {
+        grid-template-columns:1fr;
+      }
+
+      .gallery img { height:260px; }
+
+      .details th,.details td {
+        padding:14px 12px;
+        font-size:13px;
+      }
+    }
+
+    /* 애니메이션 감소 설정 */
+
+    @media (prefers-reduced-motion:reduce) {
+
+      html { scroll-behavior:auto; }
+
+      .reveal,
+      .reveal-image {
+        opacity:1;
+        transform:none;
+        transition:none;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- ① 웹페이지 제목 -->
+
+  <header id="top">
+    <div class="wrap reveal">
+      <div class="eyebrow">Have a nice flight</div>
+      <h1>DJI</h1>
+      <p>새로운 시점, 새로운 세상, 새로운 시선</p>
+    </div>
+  </header>
+
+  <!-- ② 메뉴 -->
+
+  <nav aria-label="상품 소개 메뉴">
+    <div class="wrap">
+      <a href="#intro">상품 소개</a>
+      <a href="#images">상품 이미지</a>
+      <a href="#video">상품 소개 동영상</a>
+      <a href="#detail">상품 상세페이지</a>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- 메인 화면 -->
+
+    <div class="hero">
+      <div class="wrap hero-grid">
+
+        <div class="reveal">
+          <span class="pill">NEW · DAILY FLIGHT</span>
+
+          <h2>색다른 시선으로<br>창공을 자유롭게</h2>
+
+          <p>
+            제약없이 자유로운 비행으로,
+            카메라를 통해 새로운 세상을 보고 경험하세요.
+          </p>
+
+          <a class="btn" href="#intro">상품 자세히 보기</a>
+        </div>
+
+        <div class="hero-picture reveal-image">
+          <img src="6837357495fc883256c76f728f7ac0af@origin.jpg" alt="텀블러 상품 연출 이미지">
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ③ 상품 소개 -->
+
+    <section id="intro" class="content">
+      <div class="wrap">
+
+        <div class="section-head reveal">
+          <div class="eyebrow">01 · INTRODUCTION</div>
+          <h2>상품 소개</h2>
+          <p>새로운 경험을 위한 세가지</p>
+        </div>
+
+        <div class="features">
+
+          <article class="feature reveal delay-1">
+            <div class="symbol">🌿</div>
+            <h3>깔끔한 디자인</h3>
+            <p>
+              회색과 검정의 심플한 디자인으로 세련되보이며,
+              새롭게 커스텀하기에도 안성맞춤입니다.
+            </p>
+          </article>
+
+          <article class="feature reveal delay-2">
+            <div class="symbol">☕</div>
+            <h3>어디서나 새롭게</h3>
+            <p>
+              특별한 촬영, 혹은 평소보던 장소라도
+              새로운 시선에서 새롭게 경험 할 수 있습니다.
+            </p>
+          </article>
+
+          <article class="feature reveal delay-3">
+            <div class="symbol">🎁</div>
+            <h3>오래가는 배터리</h3>
+            <p>
+              약 20분에 달하는 배터리 지속력과 편한 교체로
+              편하게 사용가능합니다.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ④ 상품 이미지 -->
+
+    <section id="images" class="content alt">
+      <div class="wrap">
+
+        <div class="section-head reveal">
+          <div class="eyebrow">02 · GALLERY</div>
+          <h2>상품 이미지</h2>
+          <p>자유로운 비행, 자유로운 시선</p>
+        </div>
+
+        <div class="gallery">
+
+          <figure class="reveal-image delay-1">
+            <img src="f10330adc260f5067dfa36020f958754@770_462.jpg" alt="상품 이미지 예시 1">
+            <figcaption>01. 메인 상품 이미지</figcaption>
+          </figure>
+
+          <figure class="reveal-image delay-2">
+            <img src="61dae2255c85099d9fcab59698d6acbf@ultra.jpg" alt="직접조종 이미지 예시 2">
+            <figcaption>02. 라이프스타일 이미지</figcaption>
+          </figure>
+
+          <figure class="reveal-image delay-3">
+            <img src="9f44658325fe96a299d28577b22b7cbd@770_462.jpg" alt="음료 연출 이미지 예시 3">
+            <figcaption>03. 사용 장면 이미지</figcaption>
+          </figure>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ⑤ 상품 소개 동영상 -->
+
+    <section id="video" class="content">
+      <div class="wrap">
+
+        <div class="section-head reveal">
+          <div class="eyebrow">03 · VIDEO</div>
+          <h2>상품 소개 동영상</h2>
+          <p>영상으로 더 생생하게 만나보세요</p>
+        </div>
+
+        <div class="video-box reveal-image">
+          <video controls preload="metadata" poster="c108f7561fdb680e96523c11e959c1cf@374_374.png">
+            <source src="product-video.mp4" type="video/mp4">
+            브라우저가 동영상 재생을 지원하지 않습니다.
+          </video>
+        </div>
+
+        <p class="video-note"><strong></strong></p>
+
+      </div>
+    </section>
+
+    <!-- ⑥ 상품 상세정보 -->
+
+    <section id="detail" class="content alt">
+      <div class="wrap">
+
+        <div class="section-head reveal">
+          <div class="eyebrow">04 · PRODUCT DETAILS</div>
+          <h2>상품 상세페이지</h2>
+          <p>구매 전 알아두면 좋은 상품 정보</p>
+        </div>
+
+        <div class="details reveal">
+          <table>
+            <tbody>
+              <tr>
+                <th scope="row">상품명</th>
+                <td>DJI Neo 2</td>
+              </tr>
+
+              <tr>
+                <th scope="row">가격</th>
+                <td>493,000원</td>
+              </tr>
+
+              <tr>
+                <th scope="row">비행시간</th>
+                <td>약 20분</td>
+              </tr>
+
+              <tr>
+                <th scope="row">색상</th>
+                <td>블랙&그레이</td>
+              </tr>
+
+              <tr>
+                <th scope="row">내부저장공간</th>
+                <td>49GB</td>
+              </tr>
+
+              <tr>
+                <th scope="row">사용 시 주의</th>
+                <td>
+                  드론비행제한구역과 초경량비행장치증명에 대한
+                  약관과 제약확인을 필히 권합니다.
+                </td>
+              </tr>
+
+              <tr>
+                <th scope="row">다른상품</th>
+                <td>https://store.dji.com/kr</td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+
+        <div class="closing reveal">
+          <a class="btn" href="#top">맨 위로 이동 ↑</a>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    © 2026 DJI HAVE A NICE FLIGHT · 소프트웨어융합콘텐츠제작 실습용 예제
+  </footer>
+
+  <!-- ==================================
+       JavaScript 등장 애니메이션
+  ================================== -->
+
+  <script>
+
+    document.addEventListener("DOMContentLoaded", () => {
+
+      const elements = document.querySelectorAll(
+        ".reveal, .reveal-image"
+      );
+
+      const observer = new IntersectionObserver((entries) => {
+
+        entries.forEach((entry) => {
+
+          if (entry.isIntersecting) {
+
+            entry.target.classList.add("show");
+
+            observer.unobserve(entry.target);
+
+          }
+
+        });
+
+      }, {
+        threshold:0.15
+      });
+
+      elements.forEach((element) => {
+        observer.observe(element);
+      });
+
+    });
+
+  </script>
+
+</body>
+</html>
